@@ -1,0 +1,34 @@
+Erdős Problem #302 (Unit-Fraction Triple-Free Subsets): Pure-Kernel Lean 4 Asymptotic Upper Bound 0.8429742
+Copyright 2026 Nicolas Fernando Martini
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party notice:
+
+The definitions and upstream theorem statements. `Erdos302/Defs.lean` defines
+`Erdos302.NoUnitFractionTriple` and `Erdos302.IsMaxNoTripleCard` as word-for-word copies of
+`def NoUnitFractionTriple (A : Finset ℕ) : Prop := ...` and
+`def IsMaxNoTripleCard (N m : ℕ) : Prop := ...`
+in `google-deepmind/formal-conjectures`, `FormalConjectures/ErdosProblems/302.lean`, pinned at
+commit `d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af`:
+  https://github.com/google-deepmind/formal-conjectures/blob/d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af/FormalConjectures/ErdosProblems/302.lean
+  Original file SHA-256: e21d9ae799c5ff8b9d4e5bb7edf91e99b9ddd3f63c0c791e41e608a40ff14c27 (6,065 bytes)
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+
+A verbatim copy of that file is stored as `upstream/FormalConjectures-ErdosProblems-302.lean.txt`;
+it is not imported and not compiled. `Erdos302/Upstream.lean` repeats the two definitions word
+for word (their text is compared with the vendored copy by `scripts/check_statements.py`) and
+proves by `rfl` that `Erdos302.NoUnitFractionTriple` and `Erdos302.IsMaxNoTripleCard` are those
+definitions. `Challenge.lean` and `Solution.lean` restate the upstream theorem signatures
+`erdos_302.variants.upper_0_8461739827964010` and `erdos_302.variants.upper_nine_tenths` over
+`IsMaxNoTripleCard`. The repository imports Mathlib only and does not depend on the
+`formal-conjectures` package. The open conjecture `erdos_302.parts.i` (determining the exact
+asymptotic value of `f(N) / N`) is not proved here.
+
+Problem attribution: the upstream file cites P. Erdős and R. L. Graham (1980) [ErGr80],
+Wouter van Doorn (2025) [va25], Stijn Cambie, and Kenta Kitamura (2026), and lists
+erdosproblems.com/302 as its reference page.
+
+The Lean 4 proofs, the exact-arithmetic verifier (`tools/verify_302.py`), and the documentation
+in this repository were authored for this repository; see the AI involvement section of README.md.

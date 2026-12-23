@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Erdős Problem #302 (Unit-Fraction Triple-Free Subsets): Pure-Kernel Lean 4 Asymptotic Upper Bound 0.8429742"
+type: software
+version: "0.1.0"
+date-released: "2026-12-23"
+license: "Apache-2.0"
+repository-code: "https://github.com/rolottr/erdos-302-sum-free-upper"
+authors:
+  - given-names: "Nicolas Fernando"
+    family-names: "Martini"
+    email: "nmartini.dev@gmail.com"
+    alias: "rolottr"
+abstract: >-
+  End-to-end pure-kernel Lean 4 (Lean and Mathlib v4.37.0, module system) formalization of the
+  asymptotic upper bound limsup f(N)/N <= 0.8429742 for Erdős Problem #302, where f(N) is the
+  maximum cardinality of a subset A of {1, ..., N} containing no pairwise distinct a, b, c in A
+  with 1/a = 1/b + 1/c. Proved with zero sorry outside Challenge.lean, zero admit, zero
+  native_decide, and standard axioms only (propext, Classical.choice, Quot.sound) via a 29-level
+  smooth-block priority-recurrence chain (p <= 109, 6,889 jumps, 911 LP dual nodes totaling
+  590,452 LP rows plus 27 3-way branch nodes, interior bound 0.843198372540) combined with 1,432
+  pairwise label-disjoint exterior windows over 68 extra primes (113 <= q <= 509, 303 global
+  first-touch certificates, exterior omission gain 0.000224179168, combined exact rational bound
+  0.842974193371 <= 8429742/10000000). Strictly improves previously public end-to-end Lean 4
+  upper bounds (Kitamura 0.8461739827964010, Koch Lean supplement 0.844641943930542, van Doorn
+  9/10); strictly stronger non-Lean computer-assisted upper bounds exist in the literature
+  (Khanukov 0.830783022367, Koch 0.830311602828140, Rosa 0.830301662389078) and are credited
+  prominently. The exact value of lim f(N)/N (erdos_302.parts.i) remains open and is not claimed.
+keywords:
+  - Erdős problems
+  - Erdős #302
+  - unit fractions
+  - Lean 4
+  - Mathlib
+  - combinatorial number theory
+  - formal verification

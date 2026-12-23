@@ -1,0 +1,223 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Metadata for formal-proof registries such as Palomar (formalization.yaml format v0.4).
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #302 (Unit-Fraction Triple-Free Subsets): Pure-Kernel Lean 4 Asymptotic Upper Bound 0.8429742"
+  description: "Erdős Problem #302 asks to estimate f(N), the maximum cardinality of a subset A of {1, ..., N} containing no pairwise distinct a, b, c in A with 1/a = 1/b + 1/c (Erdos302.NoUnitFractionTriple and Erdos302.IsMaxNoTripleCard in google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/302.lean, pinned commit d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af, file SHA-256 e21d9ae799c5ff8b9d4e5bb7edf91e99b9ddd3f63c0c791e41e608a40ff14c27, 6,065 bytes). The open problem erdos_302.parts.i (determining the exact limit of f(N)/N) is not claimed here. This source-based entry provides an end-to-end pure-kernel Lean 4 formalization of nine compared theorems in Challenge.lean and Solution.lean (zero sorry outside Challenge.lean, zero admit, zero native_decide, standard axioms propext, Classical.choice, Quot.sound only): (1) the asymptotic upper bound f(N) <= (8429742/10000000 + eps)*N eventually (Erdos302.upper_0_8429742), its Filter.limsup form limsup f(N)/N <= 8429742/10000000 (Erdos302.limsup_le_0_8429742), and the 6-decimal corollary 842975/1000000 (Erdos302.upper_0_842975); (2) independent pure-kernel Lean 4 proofs as corollaries of the two verbatim upstream upper-bound signatures erdos_302.variants.upper_0_8461739827964010 (Kitamura) and erdos_302.variants.upper_nine_tenths (van Doorn); and (3) four non-vacuity and finite-set witnesses (witness_exists_f, witness_noTriple_1_to_5, witness_hasTriple_2_3_6, witness_maxCard_6 showing f(6) = 5). The proof chains 29 smooth-block priority-recurrence levels (p <= 109; 6,889 total jumps: 6,032 by recurrence and 857 certified by 911 LP dual nodes totaling 590,452 LP rows plus 27 separate 3-way branch nodes, verified via a zero-Mathlib Init-only core with O(1) GMP smooth-product divisibility and depth-5 bit-packed QuadTrie accumulators, interior bound 0.843198372540) with 1,432 pairwise label-disjoint exterior windows over 68 extra primes (113 <= q <= 509) and 303 global first-touch certificates (exterior omission gain 0.000224179168, combined exact rational upper bound 0.842974193371 <= 8429742/10000000, safety margin 6.628686e-9). Scope and honest positioning: 0.8429742 is the strongest end-to-end pure-kernel Lean 4 upper bound found as of 2026-12-23, strictly beating previously public end-to-end Lean 4 bounds by Kenta Kitamura (0.8461739827964010) and Bennet Luis Koch's Lean supplement (0.844641943930542), as well as van Doorn (9/10); it is NOT the strongest numerical upper bound overall, as strictly stronger non-Lean computer-assisted upper bounds exist by Dmitry Khanukov v0.3.0 (< 0.830783022367, C++17/Python checks with conditional Lean arithmetic), Bennet Luis Koch v1.0/v2.0 (<= 0.830311602828140, C++/Python computation), and David Rosa (EPAD 3ka43d/hkw8dj, <= 0.830301662389078 / <= 0.830299531019600, conditional on Khanukov/Koch computations), alongside lower bounds by Stijn Cambie (>= 5/8), Koch (> 0.625481675466), and Bitmatico (> 0.625595458015), and Eren Ciracioglu's Lean 4 proof of limit existence (PALOMAR-2026-11-29-000077)."
+  authors:
+    - "Nicolas Fernando Martini"
+  responsible_maintainers:
+    - "Nicolas Fernando Martini"
+  contact: "Nicolas Fernando Martini <nmartini.dev@gmail.com>"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D68", "11B75", "68V20"]
+
+sources:
+  - title: "Two-colouring and density lead to solutions to an equation in unit fractions"
+    contributors:
+      - name: "Wouter van Doorn"
+        role: "author"
+    type: "preprint"
+    location: "https://github.com/Woett/Mathematical-shorts/blob/8d7d8ec67b32c15c12ca26b393aba18ae54d22f8/Two-colouring%20and%20density%20lead%20to%20solutions%20to%20an%20equation%20in%20unit%20fractions.pdf"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "van Doorn (2025) proved f(N) <= (9/10 + o(1))N (upstream erdos_302.variants.upper_nine_tenths). This formalization independently proves Erdos302.erdos_302.variants.upper_nine_tenths in pure-kernel Lean 4 as a direct corollary of the tighter 0.8429742 upper bound."
+  - title: "erdos-302-upper-bound: Lean 4 formalization of f(N) <= (0.8461739827964010 + o(1))N"
+    contributors:
+      - name: "Kenta Kitamura"
+        role: "author"
+    type: "other"
+    location: "https://github.com/KitaKen1/erdos-302-upper-bound (commit 9447ceb28138949b2fb32442cec506a6f53104f9, 2026-09-25)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Kitamura proved limsup f(N)/N <= 0.8461739827964010 in Lean 4 (upstream erdos_302.variants.upper_0_8461739827964010). This formalization independently proves that exact upstream signature as a corollary and strictly improves the end-to-end pure-kernel Lean 4 upper bound to 0.8429742."
+  - title: "FormalConjectures/ErdosProblems/302.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af/FormalConjectures/ErdosProblems/302.lean (SHA-256 e21d9ae799c5ff8b9d4e5bb7edf91e99b9ddd3f63c0c791e41e608a40ff14c27, 6065 bytes)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Provides the pinned definitions NoUnitFractionTriple (line 43) and IsMaxNoTripleCard (line 51) copied word for word into Erdos302/Defs.lean, Erdos302/Upstream.lean, and Challenge.lean, plus the upstream upper-bound statements erdos_302.variants.upper_nine_tenths (line 137) and erdos_302.variants.upper_0_8461739827964010 (lines 151-153) independently proved here as corollaries of 0.8429742."
+  - title: "Pure-kernel 29-level smooth-block priority-recurrence + 1,432 exterior-window certificate for limsup f(N)/N <= 0.8429742"
+    contributors:
+      - name: "Nicolas Fernando Martini"
+        role: "author"
+    type: "other"
+    location: "Erdos302/Core.lean, Erdos302/Checker.lean, Erdos302/VerifyLP.lean, Erdos302/Exterior.lean, Erdos302/ExtData.lean, Erdos302/Levels/L00..L28, Erdos302/Main.lean, Solution.lean"
+    relationship: "other"
+    author_endorsement: "endorsed"
+    note: "Provenance of the results first presented in this formalization: the tightened end-to-end pure-kernel Lean 4 upper bound 0.8429742 (upper_0_8429742, limsup_le_0_8429742, upper_0_842975) and its zero-Mathlib bit-packed QuadTrie 29-level + 1,432-exterior certificate architecture."
+  - title: "Old and New Problems and Results in Combinatorial Number Theory (Erdős Problem #302)"
+    contributors:
+      - name: "Paul Erdős"
+        role: "author"
+      - name: "Ronald L. Graham"
+        role: "author"
+    type: "book"
+    location: "Monographies de L'Enseignement Mathématique 28 (1980); https://www.erdosproblems.com/302"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Original problem source and catalog page for Erdős Problem #302."
+  - title: "erdos-302: Lean 4 supplement (0.844641943930542) and computer-assisted upper/lower bounds (v1.0 / v2.0)"
+    contributors:
+      - name: "Bennet Luis Koch"
+        role: "author"
+    type: "other"
+    location: "https://github.com/bennetkoch/erdos-302; Zenodo 10.5281/zenodo.24447987 (2026-11-23), 10.5281/zenodo.24448062 (2026-11-23), 10.5281/zenodo.25133152 (2026-12-12)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Koch's Lean 4 supplement (upper/lean/, Erdos302.Demonstration.refined_packed_upper) proves limsup f(N)/N <= 0.844641943930542 in Lean 4 (strictly weaker than our 0.8429742). Koch's non-Lean C++/Python computation (v1.0/v2.0, building on Khanukov v0.3.0) achieves the strictly stronger numerical upper bound <= 0.830311602828140 and lower bound > 0.625481675466."
+  - title: "erdos302 v0.3.0: Computer-assisted upper bound < 0.830783022367 and limit existence"
+    contributors:
+      - name: "Dmitry Khanukov"
+        role: "author"
+    type: "other"
+    location: "https://github.com/khanukov/erdos302; Zenodo 10.5281/zenodo.24457000 (2026-11-23)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Strictly stronger non-Lean computer-assisted upper bound < 0.830783022367 (C++17/Python checks 3,094,631 finite correction cells; Lean checks counting/arithmetic conditionally on finite-witness hypotheses) and proof that lim f(N)/N exists."
+  - title: "erdos-302-limit-exists: Lean 4 formalization of the existence of lim f(N)/N"
+    contributors:
+      - name: "Eren Ciracioglu"
+        role: "author"
+    type: "other"
+    location: "https://github.com/erenciracioglu-dotcom/erdos-302-limit-exists (PALOMAR-2026-11-29-000077)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Lean 4 formalization proving existence of lim f(N)/N; not imported."
+  - title: "Conditional computer-assisted upper bounds <= 0.830301662389078 / <= 0.830299531019600 and exterior-credit notes"
+    contributors:
+      - name: "David Rosa"
+        role: "author"
+    type: "other"
+    location: "https://erdosproblemaday.com/submission/3ka43d and https://erdosproblemaday.com/submission/hkw8dj (2026-12-22; plus exterior-credit notes keurhj, k2xfn9, aqhkva, bg5ppt, 94k8h2, 787j6q)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Strictly stronger non-Lean conditional computer-assisted upper bounds near 0.83030 building on cited Khanukov v0.3.0 and Koch computations (no Lean 4 proof)."
+  - title: "Lower bound f(N) >= (5/8 + o(1))N disproving erdos_302.parts.ii"
+    contributors:
+      - name: "Stijn Cambie"
+        role: "author"
+    type: "other"
+    location: "https://www.erdosproblems.com/302; Lean 4 formalization https://github.com/laughingbear/erdos-302-lean"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Lower bound >= 5/8 = 0.625 disproving f(N) = (1/2 + o(1))N; further numerical lower bound > 0.625595458015 reported by Bitmatico (Zenodo 10.5281/zenodo.25508374, EPAD ggaaqh/ynat8e, 2026-12-22)."
+  - title: "OEIS A390395: Maximum size of subset of {1, ..., n} with no distinct a, b, c satisfying 1/a = 1/b + 1/c"
+    contributors:
+      - name: "OEIS Foundation"
+        role: "publisher"
+    type: "other"
+    location: "https://oeis.org/A390395"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Small exact values matching our kernel-checked witness f(6) = 5 (witness_maxCard_6)."
+
+fidelity:
+  statement_match: "exact"
+  divergences: "No divergence on definitions or upstream upper-bound statements: Erdos302.NoUnitFractionTriple and Erdos302.IsMaxNoTripleCard match pinned FormalConjectures/ErdosProblems/302.lean (lines 43 and 51) word for word and by kernel rfl (Erdos302/Upstream.lean); erdos_302.variants.upper_nine_tenths (line 137) and erdos_302.variants.upper_0_8461739827964010 (lines 151-153) match verbatim. The main quantitative upper bound 0.8429742 (upper_0_8429742, limsup_le_0_8429742, upper_0_842975) is tighter than upstream's 0.8461739827964010 and weaker than non-Lean computer-assisted bounds near 0.83030. The open conjecture erdos_302.parts.i (exact limit value) is not claimed."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af/FormalConjectures/ErdosProblems/302.lean"
+    relationship: "matches-statement"
+    note: "Definitions NoUnitFractionTriple and IsMaxNoTripleCard are copied word for word into Erdos302/Defs.lean, Erdos302/Upstream.lean (with rfl identities), and Challenge.lean, and upstream theorem signatures erdos_302.variants.upper_nine_tenths and erdos_302.variants.upper_0_8461739827964010 match verbatim."
+  - id: "https://github.com/KitaKen1/erdos-302-upper-bound"
+    relationship: "independent"
+    note: "End-to-end Lean 4 proof of upper bound 0.8461739827964010; not imported. Our formalization proves a strictly tighter pure-kernel Lean 4 upper bound 0.8429742."
+  - id: "https://github.com/bennetkoch/erdos-302"
+    relationship: "independent"
+    note: "Contains a Lean 4 supplement proving upper bound 0.844641943930542 (strictly weaker than our 0.8429742) and non-Lean C++/Python computations reaching 0.830311602828140; not imported."
+  - id: "https://github.com/erenciracioglu-dotcom/erdos-302-limit-exists"
+    relationship: "independent"
+    note: "Lean 4 formalization of existence of lim f(N)/N (PALOMAR-2026-11-29-000077); not imported."
+  - id: "https://github.com/laughingbear/erdos-302-lean"
+    relationship: "independent"
+    note: "Lean 4 formalization of Cambie's >= 5/8 lower bound (disproving parts.ii); not imported."
+
+repository:
+  role: "substantive-development"
+
+status:
+  scope: "Nine compared theorems in Challenge.lean and Solution.lean over Erdos302.NoUnitFractionTriple and Erdos302.IsMaxNoTripleCard (word-for-word identical to pinned upstream FormalConjectures/ErdosProblems/302.lean): upper_0_8429742, limsup_le_0_8429742, upper_0_842975, verbatim upstream corollaries erdos_302.variants.upper_0_8461739827964010 and erdos_302.variants.upper_nine_tenths, and four non-vacuity and finite-set witnesses (witness_exists_f, witness_noTriple_1_to_5, witness_hasTriple_2_3_6, witness_maxCard_6). Zero sorry in Solution.lean and every imported module, zero admit, zero native_decide, standard axioms only. Not proved and not claimed: exact value of lim f(N)/N (erdos_302.parts.i), existence of the limit, lower bounds, or matching the strictly stronger non-Lean computer-assisted numerical upper bounds (Khanukov 0.83078, Koch 0.83031, Rosa 0.83030). Provenance is pure source-based: van Doorn (2025), Kitamura (2026), and Formal Conjectures are cited with independently-proves, while the new 0.8429742 pure-kernel Lean 4 upper bound and its 29-level + 1,432-exterior bit-packed QuadTrie architecture are recorded in their own other/other provenance entry. The blind-reviewed snapshot is the frozen v4.34.1 packet v2; the shipped v4.37.0 module-system port adds only the six enumerated mechanical port edits under automation and is verified mechanically."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Agent-written Lean 4 proofs, sharded smooth-block/exterior certificate generator, and exact-arithmetic Gate-0 verifier, supervised by the author"
+      tool_setup: "AI agents authored the 374 Erdos302.* Lean 4 proof and certificate-shard modules (zero-Mathlib Core.lean, 29 sharded smooth-block levels L00..L28, 10 exterior window shards E00..E09, soundness modules Defs/Density/Checker/VerifyLP/Exterior/Main/Witnesses) and the stdlib-only exact-rational verifier verify_302.py under Lean and Mathlib v4.34.1. That snapshot was frozen in an anonymous blind-review packet (v1 -> v2 fixing 4 packaging/wording items while keeping all Lean files and gate logs byte-identical) and verified with lean_gate.py, leanchecker kernel replay across all modules, out-of-band axiom audit, and an explicit kernel rfl bridge against pinned FormalConjectures/ErdosProblems/302.lean."
+      prompting_notes: "Produced under the author's supervision with strict pure-kernel requirements (zero sorry, zero admit, zero native_decide, standard axioms only) and verified independently by cross-family proof-blind statement check and blind adversarial review (including independent replay of all 590,452 LP rows)."
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Port to Lean/Mathlib v4.37.0, Lean module system, Challenge/Solution split, and registry packaging"
+      tool_setup: "An agent session ported the blind-reviewed v4.34.1 v2 snapshot to Lean and Mathlib v4.37.0 and the Lean module system, replacing StatementCheck.lean + vendored Upstream/Erdos302.lean with sorry-free Erdos302/Upstream.lean and adding Erdos302.lean, Challenge.lean, Solution.lean, comparator.json, scripts/check_statements.py, scripts/lean_gate.py, scripts/lean/GateAudit.lean, verify.sh, CI workflows, CONTINUE_PROMPT.md, and this metadata file. The shipped v4.37.0 source differs from the blind-reviewed v4.34.1 v2 snapshot by exactly six mechanical edits: (1) adding module headers, public import lines, @[expose] public section ... end wrappers, and removing private visibility modifiers on helper abbrev/def declarations in Levels/L00, L01, and L02..L28 chunk shards (scoping chunk-local T/K/G/S/P and cert_* inside per-chunk `namespace Cii` blocks so sibling chunks do not collide under public visibility); (2) updating three Nat.strong_induction_on case alternative names from `h` to `ind` for Mathlib v4.37.0 (one in Erdos302/Density.lean and two in Erdos302/VerifyLP.lean); (3) renaming the 9 compared theorems in Erdos302/Main.lean and Erdos302/Witnesses.lean to *_thm backing names and scoping `open Erdos302.Levels` inside Main.lean sections so headline theorems match Challenge.lean context cleanly; (4) replacing StatementCheck.lean and vendored Upstream/Erdos302.lean (which held two upstream sorry stubs) with sorry-free Erdos302/Upstream.lean plus Challenge.lean, Solution.lean, Erdos302.lean, and comparator.json; (5) updating one memory-estimate comment in Erdos302/Core.lean from `< 2 GiB` to `< 4 GiB` to match observed peak build RSS; and (6) adding a default `../Erdos302` path fallback in tools/verify_302.py so it runs cleanly from tools/ inside this repository."
+      prompting_notes: "Mechanical port only: zero mathematical changes, zero statement weakenings, zero new axioms, zero warnings on all Erdos302.* and Solution modules."
+  notes: "The Lean 4 kernel, leanchecker, Comparator, and independent second-kernel replay (con-ron and nanoda) mechanically certify all nine compared theorems in Solution.lean with standard axioms only (propext, Classical.choice, Quot.sound). All 590,452 LP rows (across 911 LP nodes and 27 separate 3-way branch nodes) and all 1,432 exterior windows are verified inside the Lean 4 kernel; tools/verify_302.py additionally re-checks prime lists, jump lists, all 29 exact mergeCheck masses, all 1,432 exterior windows and 303 inactExt entries, and the final combined rational bound using Python exact rational arithmetic (with 4 planted negative-control self-tests)."
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Independent cross-family proof-blind statement check (Grok family, 2026-12-23, on frozen v4.34.1 snapshot: MATCH / NON-VACUOUS)"
+    - "Independent cross-family blind adversarial review (GLM 5.4 family, 2026-12-23, on frozen v4.34.1 v2 snapshot including independent replay of all 590,452 LP rows: NO OBJECTION FOUND)"
+    - "Nicolas Fernando Martini (author supervision, prior-work review, and publication authorization)"
+  notes: "On the frozen v4.34.1 snapshot: an independent cross-family proof-blind statement check returned MATCH / NON-VACUOUS, and an independent cross-family blind adversarial review (v1 -> v2 fixing 4 packaging/wording items with zero mathematical, Lean-soundness, statement, numeric, or prior-work defects, and independently replaying all 590,452 LP rows across 911 LP nodes and 27 branch nodes) returned NO OBJECTION FOUND. The minor residual cosmetic notes from the v2 review (exact upstream line numbers 43/51/137/146/151-153, labeling 590,452 accurately as LP rows, shipping GateAudit.lean, and updating Core.lean's RAM comment) were resolved during packaging. Those blind reviews cover the frozen v4.34.1 v2 snapshot; the shipped v4.37.0 module-system port (with the six enumerated mechanical port edits under automation) is verified mechanically by lake build, leanchecker, out-of-band axiom audit, Comparator, con-ron, and nanoda, and was not separately blind-reviewed. No human mathematician has reviewed the proofs."
+
+alignment:
+  namespace: "Erdos302"
+  statements:
+    - source: "Tightened end-to-end pure-kernel Lean 4 asymptotic upper bound: for every extremal function f realizing IsMaxNoTripleCard N (f N) and every eps > 0, eventually f(N) <= (8429742/10000000 + eps)*N"
+      lean: "Erdos302.upper_0_8429742"
+      module: "Solution"
+      status: "proved"
+    - source: "Tightened end-to-end pure-kernel Lean 4 upper bound in Filter.limsup form: limsup_{N -> infty} f(N)/N <= 8429742/10000000 = 0.8429742"
+      lean: "Erdos302.limsup_le_0_8429742"
+      module: "Solution"
+      status: "proved"
+    - source: "Six-decimal asymptotic upper-bound corollary: eventually f(N) <= (842975/1000000 + eps)*N"
+      lean: "Erdos302.upper_0_842975"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact upstream statement erdos_302.variants.upper_0_8461739827964010 (Kitamura 2026, FormalConjectures/ErdosProblems/302.lean lines 151-153), independently proved as a corollary of 0.8429742"
+      lean: "Erdos302.erdos_302.variants.upper_0_8461739827964010"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact upstream statement erdos_302.variants.upper_nine_tenths (van Doorn 2025, FormalConjectures/ErdosProblems/302.lean line 137), independently proved as a corollary of 0.8429742"
+      lean: "Erdos302.erdos_302.variants.upper_nine_tenths"
+      module: "Solution"
+      status: "proved"
+    - source: "Non-vacuity witness: there exists a function f : Nat -> Nat satisfying IsMaxNoTripleCard N (f N) for all N"
+      lean: "Erdos302.witness_exists_f"
+      module: "Solution"
+      status: "proved"
+    - source: "Positive finite-set witness: {1, 2, 3, 4, 5} has no distinct unit-fraction triple"
+      lean: "Erdos302.witness_noTriple_1_to_5"
+      module: "Solution"
+      status: "proved"
+    - source: "Negative finite-set witness: {2, 3, 6} fails NoUnitFractionTriple (1/2 = 1/3 + 1/6)"
+      lean: "Erdos302.witness_hasTriple_2_3_6"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact small-case witness matching OEIS A390395: f(6) = 5 (IsMaxNoTripleCard 6 5)"
+      lean: "Erdos302.witness_maxCard_6"
+      module: "Solution"
+      status: "proved"
+    - source: "Kernel definitional equality (rfl) between Erdos302.NoUnitFractionTriple and pinned upstream Erdos302.Upstream.NoUnitFractionTriple"
+      lean: "Erdos302.Upstream.defeq_NoUnitFractionTriple"
+      module: "Erdos302.Upstream"
+      status: "proved"
+    - source: "Kernel definitional equality (rfl) between Erdos302.IsMaxNoTripleCard and pinned upstream Erdos302.Upstream.IsMaxNoTripleCard"
+      lean: "Erdos302.Upstream.defeq_IsMaxNoTripleCard"
+      module: "Erdos302.Upstream"
+      status: "proved"

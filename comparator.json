@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos302.upper_0_8429742",
+    "Erdos302.limsup_le_0_8429742",
+    "Erdos302.upper_0_842975",
+    "Erdos302.erdos_302.variants.upper_0_8461739827964010",
+    "Erdos302.erdos_302.variants.upper_nine_tenths",
+    "Erdos302.witness_exists_f",
+    "Erdos302.witness_noTriple_1_to_5",
+    "Erdos302.witness_hasTriple_2_3_6",
+    "Erdos302.witness_maxCard_6"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
